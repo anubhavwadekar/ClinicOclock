@@ -43,19 +43,32 @@
 
   <!-- Hero -->
   <section class="hero" id="home">
+    <div class="hero-bg-orb orb-a"></div>
+    <div class="hero-bg-orb orb-b"></div>
     <div class="hero-grid">
       <div class="hero-content">
         <div class="hero-badge">
           <span class="dot"></span>
           Smart Clinic Management System
         </div>
-        <h1>Your Health, <span class="highlight">On Time.</span></h1>
+
+        <div class="hero-3d-wrap" aria-label="Clinic O Clock">
+          <p class="hero-3d-kicker">Welcome to</p>
+          <h1 class="hero-3d-title">
+            <span class="word">Clinic</span>
+            <span class="word accent">O'</span>
+            <span class="word">Clock</span>
+          </h1>
+          <div class="hero-3d-shadow" aria-hidden="true">Clinic O'Clock</div>
+        </div>
+
+        <p class="hero-tagline">Your Health, <span class="highlight">On Time.</span></p>
         <p class="hero-desc">
           Clinic O'Clock brings appointments, patient records, OPD queues, prescriptions, and billing into one modern platform—so your clinic runs smoothly and your patients feel cared for.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="login.html"><i data-lucide="arrow-right"></i>Get Started</a>
-          <a class="btn btn-outline" href="login.html?role=patient"><i data-lucide="user"></i>Patient Login</a>
+          <a class="btn btn-primary btn-glow" href="login.html"><i data-lucide="arrow-right"></i>Get Started</a>
+          <a class="btn btn-outline" href="login.html#signup" id="heroCreateAccountBtn"><i data-lucide="user-plus"></i>Create Account</a>
         </div>
         <div class="hero-trust">
           <div class="hero-trust-item"><i data-lucide="shield-check"></i><span>Secure role-based access</span></div>
@@ -504,6 +517,27 @@
         form.reset();
         App.showToast('Thanks for reaching out! This is a demo form — your message was not sent.', 'success', 'Message received');
       });
+
+      // Scroll reveal
+      const revealTargets = document.querySelectorAll('.feature-card, .workflow-step, .role-card, .about-content, .about-visual, .contact-info, .contact-form-wrap, .section-heading');
+      revealTargets.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = ((i % 4) * 80) + 'ms'; });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
+      }, { threshold: 0.12 });
+      revealTargets.forEach(el => io.observe(el));
+
+      // Subtle 3D tilt on hero card
+      const heroCard = document.querySelector('.hero-visual-card');
+      const heroVisual = document.querySelector('.hero-visual');
+      if (heroCard && heroVisual) {
+        heroVisual.addEventListener('mousemove', (e) => {
+          const r = heroVisual.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          heroCard.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+        });
+        heroVisual.addEventListener('mouseleave', () => { heroCard.style.transform = ''; });
+      }
 
       lucide.createIcons();
     })();

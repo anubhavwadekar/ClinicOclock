@@ -185,6 +185,7 @@
         lucide.createIcons();
       }
       document.getElementById('toggleAuthModeBtn').addEventListener('click', () => setMode(!isSignUp));
+      if (window.location.hash === '#signup') setMode(true);
 
       // Setup notice
       if (!window.SUPABASE_CONFIGURED) {
