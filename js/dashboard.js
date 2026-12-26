@@ -270,11 +270,12 @@
   function renderDoctorDashboard(session) {
     const data = Store.getData();
     const doctorId = session.doctorId || 'D-101';
-    const doctor = (data.doctors || []).find(d => d.id === doctorId) || data.doctors[0];
+    const doctor = (data.doctors || []).find(d => d.id === doctorId) || (data.doctors || [])[0] || null;
+    const doctorMatch = (id) => doctor ? id === doctor.id : id === doctorId;
     const today = App.todayISO();
-    const myAppointments = (data.appointments || []).filter(a => a.doctorId === doctor.id);
+    const myAppointments = (data.appointments || []).filter(a => doctorMatch(a.doctorId));
     const todayApts = myAppointments.filter(a => a.date === today).sort((a,b) => App.timeToMinutes(a.time)-App.timeToMinutes(b.time));
-    const waiting = (data.queue || []).filter(q => q.doctorId === doctor.id && q.status === 'Waiting').length;
+    const waiting = (data.queue || []).filter(q => doctorMatch(q.doctorId) && q.status === 'Waiting').length;
     const completedToday = todayApts.filter(a => a.status === 'Completed').length;
     const upcoming = myAppointments.filter(a => a.date >= today && ['Scheduled','Confirmed','Waiting','In Consultation'].includes(a.status)).length;
 
@@ -283,7 +284,7 @@
     setText('docStatCompleted', completedToday);
     setText('docStatUpcoming', upcoming);
     const welcome = App.qs('#doctorWelcome');
-    if (welcome) welcome.textContent = `Welcome back, ${doctor.name}`;
+    if (welcome) welcome.textContent = `Welcome back, ${doctor ? doctor.name : (session.name || 'Doctor')}`;
 
     // Today's schedule table
     const tbody = document.getElementById('doctorTodayTable');
@@ -298,7 +299,7 @@
             <td><div class="user-cell"><div class="avatar sm ${App.avatarColor(p?.name)}">${App.getInitials(p?.name||'U')}</div><div><p class="name">${App.escapeHTML(p?.name||'Unknown')}</p><p class="cell-muted">${App.escapeHTML(a.patientId)}</p></div></div></td>
             <td>${App.escapeHTML(a.reason || '-')}</td>
             <td>${App.statusBadge(a.status)}</td>
-            <td><a class="btn btn-outline btn-sm" href="appointments.html?doctor=${encodeURIComponent(doctor.id)}">View</a></td>
+            <td><a class="btn btn-outline btn-sm" href="appointments.html?doctor=${encodeURIComponent(doctor ? doctor.id : a.doctorId)}">View</a></td>
           </tr>`;
         }).join('');
       }
@@ -307,7 +308,7 @@
     // Next patients (queue)
     const qEl = document.getElementById('doctorQueueList');
     if (qEl) {
-      const items = (data.queue || []).filter(q => q.doctorId === doctor.id && q.status !== 'Completed').sort((a,b)=>{
+      const items = (data.queue || []).filter(q => doctorMatch(q.doctorId) && q.status !== 'Completed').sort((a,b)=>{
         const o={ 'In Consultation':0,'Waiting':1,'Skipped':2}; return (o[a.status]??9)-(o[b.status]??9);
       }).slice(0,5);
       qEl.innerHTML = items.length ? items.map(q => {

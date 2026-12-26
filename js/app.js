@@ -244,11 +244,37 @@
     const sidebar = qs('.sidebar');
     const overlay = qs('#sidebarOverlay');
     const close = qs('#sidebarClose');
-    function openSidebar() { sidebar && sidebar.classList.add('open'); overlay && overlay.classList.add('open'); }
-    function closeSidebar() { sidebar && sidebar.classList.remove('open'); overlay && overlay.classList.remove('open'); }
-    toggle && toggle.addEventListener('click', openSidebar);
-    close && close.addEventListener('click', closeSidebar);
-    overlay && overlay.addEventListener('click', closeSidebar);
+    function openSidebar() {
+      sidebar && sidebar.classList.add('open');
+      overlay && overlay.classList.add('open');
+      toggle && toggle.setAttribute('aria-expanded', 'true');
+      sidebar && sidebar.setAttribute('aria-hidden', 'false');
+      if (sidebar) sidebar.scrollTop = 0;
+      close && close.focus({ preventScroll: true });
+    }
+    function closeSidebar(restoreFocus) {
+      sidebar && sidebar.classList.remove('open');
+      overlay && overlay.classList.remove('open');
+      toggle && toggle.setAttribute('aria-expanded', 'false');
+      sidebar && sidebar.setAttribute('aria-hidden', 'true');
+      if (restoreFocus && toggle && window.innerWidth <= 980) toggle.focus({ preventScroll: true });
+    }
+    if (sidebar) sidebar.setAttribute('aria-hidden', window.innerWidth > 980 ? 'false' : 'true');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    toggle && toggle.addEventListener('click', () => {
+      sidebar && sidebar.classList.contains('open') ? closeSidebar(true) : openSidebar();
+    });
+    close && close.addEventListener('click', () => closeSidebar(true));
+    overlay && overlay.addEventListener('click', () => closeSidebar(true));
+    qsa('.sidebar-nav a, .sidebar-footer a', sidebar).forEach(link => {
+      link.addEventListener('click', () => closeSidebar());
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar && sidebar.classList.contains('open')) closeSidebar(true);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980 && sidebar && sidebar.classList.contains('open')) closeSidebar();
+    }, { passive: true });
 
     // Active nav link
     const path = window.location.pathname.split('/').pop() || 'index.html';

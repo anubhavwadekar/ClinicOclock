@@ -141,8 +141,8 @@
     App.qs('#pvSign').textContent = d ? d.name : 'Doctor';
     const meds = getMedicines();
     App.qs('#pvMedicines').innerHTML = meds.length ? `
-      <table class="rx-table"><thead><tr><th>#</th><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead>
-      <tbody>${meds.map((m,i)=>`<tr><td>${i+1}</td><td>${App.escapeHTML(m.name||'-')}</td><td>${App.escapeHTML(m.dosage||'-')}</td><td>${App.escapeHTML(m.frequency||'-')}</td><td>${App.escapeHTML(m.duration||'-')}</td><td>${App.escapeHTML(m.instructions||'-')}</td></tr>`).join('')}</tbody></table>
+      <div class="rx-table-wrap"><table class="rx-table"><thead><tr><th>#</th><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead>
+      <tbody>${meds.map((m,i)=>`<tr><td>${i+1}</td><td>${App.escapeHTML(m.name||'-')}</td><td>${App.escapeHTML(m.dosage||'-')}</td><td>${App.escapeHTML(m.frequency||'-')}</td><td>${App.escapeHTML(m.duration||'-')}</td><td>${App.escapeHTML(m.instructions||'-')}</td></tr>`).join('')}</tbody></table></div>
     ` : '<p class="text-muted text-sm">No medicines added yet.</p>';
   }
 
@@ -220,8 +220,8 @@
       App.qs('#pvSign').textContent = App.getDoctorName(r.doctorId);
       const meds = r.medicines || [];
       App.qs('#pvMedicines').innerHTML = meds.length ? `
-        <table class="rx-table"><thead><tr><th>#</th><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead>
-        <tbody>${meds.map((m,i)=>`<tr><td>${i+1}</td><td>${App.escapeHTML(m.name||'-')}</td><td>${App.escapeHTML(m.dosage||'-')}</td><td>${App.escapeHTML(m.frequency||'-')}</td><td>${App.escapeHTML(m.duration||'-')}</td><td>${App.escapeHTML(m.instructions||'-')}</td></tr>`).join('')}</tbody></table>` : '<p class="text-muted text-sm">No medicines.</p>';
+        <div class="rx-table-wrap"><table class="rx-table"><thead><tr><th>#</th><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead>
+        <tbody>${meds.map((m,i)=>`<tr><td>${i+1}</td><td>${App.escapeHTML(m.name||'-')}</td><td>${App.escapeHTML(m.dosage||'-')}</td><td>${App.escapeHTML(m.frequency||'-')}</td><td>${App.escapeHTML(m.duration||'-')}</td><td>${App.escapeHTML(m.instructions||'-')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="text-muted text-sm">No medicines.</p>';
       // show a modal-like preview for patient
       showRxModal(r);
       return;

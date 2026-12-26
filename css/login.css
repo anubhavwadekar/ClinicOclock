@@ -17,7 +17,7 @@ body:has(.login-page) {
 .login-side {
   position: relative;
   overflow: hidden;
-  padding: 40px 48px 34px;
+  padding: clamp(24px, 3.5vw, 40px) clamp(20px, 4vw, 48px) max(24px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -116,7 +116,7 @@ body:has(.login-page) {
   margin-bottom: 14px;
 }
 .login-side-content h1 {
-  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  font-size: clamp(1.85rem, 3.2vw, 3.1rem);
   color: #fff;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -134,7 +134,7 @@ body:has(.login-page) {
 
 .login-side-features {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   gap: 10px;
   max-width: 500px;
 }
@@ -218,7 +218,7 @@ body:has(.login-page) {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 28px;
+  padding: clamp(28px, 4vw, 40px) clamp(16px, 3vw, 28px) calc(40px + env(safe-area-inset-bottom));
   background:
     radial-gradient(500px 420px at 85% 12%, rgba(59, 111, 224, 0.1), transparent 65%),
     radial-gradient(460px 380px at 8% 90%, rgba(20, 163, 139, 0.1), transparent 65%),
@@ -304,6 +304,7 @@ body:has(.login-page) {
   gap: 7px;
   border: 0;
   background: transparent;
+  min-height: 44px;
   padding: 10px 12px;
   border-radius: 10px;
   font-size: 0.875rem;
@@ -325,7 +326,7 @@ body:has(.login-page) {
   backdrop-filter: saturate(180%) blur(26px);
   border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: 22px;
-  padding: 30px;
+  padding: clamp(20px, 3vw, 30px);
   box-shadow:
     0 22px 60px rgba(15, 35, 70, 0.1),
     0 2px 10px rgba(15, 35, 70, 0.04),
@@ -424,22 +425,21 @@ body:has(.login-page) {
 }
 
 @media (max-width: 980px) {
-  .login-page { grid-template-columns: 1fr; }
-  .login-side { padding: 28px 24px 32px; gap: 16px; }
+  .login-page { grid-template-columns: minmax(0, 1fr); }
+  .login-side { padding: max(20px, env(safe-area-inset-top)) clamp(16px, 4vw, 24px) 28px; gap: 16px; }
   .login-side-content { margin: 0; }
-  .login-side-content h1 { font-size: 2rem; }
-  .login-side-features { grid-template-columns: 1fr 1fr; }
-  .reception-art { max-width: 400px; }
-  .login-main { padding: 32px 20px 48px; }
+  .login-side-content h1 { font-size: clamp(1.75rem, 5vw, 2.2rem); }
+  .reception-art { max-width: min(400px, 84%); }
+  .login-main { padding: 28px clamp(14px, 4vw, 20px) calc(48px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 560px) {
   .login-side-features { grid-template-columns: 1fr; }
   .login-side-tag { display: none; }
-  .login-form-card { padding: 24px 20px; border-radius: 18px; }
-  .login-card-header h2 { font-size: 1.7rem; }
+  .login-form-card { padding: 20px 16px; border-radius: 18px; }
+  .login-card-header h2 { font-size: clamp(1.5rem, 6vw, 1.8rem); }
   .login-demo-note { flex-direction: column; align-items: stretch; }
-  .login-demo-note .forgot-link { text-align: center; }
+  .login-demo-note .forgot-link { text-align: center; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

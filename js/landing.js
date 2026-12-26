@@ -35,6 +35,7 @@
     if (!toggle || !mobileNav) return;
     mobileNav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     toggle.innerHTML = open ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
     if (window.lucide) window.lucide.createIcons();
   }
