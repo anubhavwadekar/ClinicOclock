@@ -177,7 +177,7 @@
           <p>Streamline patient flow with token-based queues, live status, and doctor-wise queue tracking.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon purple"><i data-lucide="file-prescription"></i></div>
+          <div class="feature-icon purple"><i data-lucide="file-text"></i></div>
           <h3>Digital Prescriptions</h3>
           <p>Create clear digital prescriptions with medicines, dosage, instructions, and printable previews.</p>
         </div>
@@ -329,6 +329,11 @@
             <div class="about-point"><i data-lucide="check-circle-2"></i><span>Clear OPD visibility</span></div>
             <div class="about-point"><i data-lucide="check-circle-2"></i><span>Ready for future integration</span></div>
           </div>
+          <p class="about-founders">
+            <span class="founder-role">Founder</span> Anubhav Wadekar
+            <span class="founder-sep" aria-hidden="true">&middot;</span>
+            <span class="founder-role">Co-founder</span> Anviksha Yadav
+          </p>
         </div>
         <div class="about-panel">
           <h3>Care that runs on time.</h3>
@@ -427,10 +432,10 @@
         <img src="assets/images/logo.png" alt="Clinic O'Clock logo">
         <p>Clinic O'Clock is a modern clinic platform that helps healthcare teams deliver timely, organized, and patient-friendly care.</p>
         <div class="footer-socials">
-          <a class="social-btn" href="#" aria-label="Facebook" onclick="event.preventDefault()"><i data-lucide="facebook"></i></a>
-          <a class="social-btn" href="#" aria-label="Twitter" onclick="event.preventDefault()"><i data-lucide="twitter"></i></a>
-          <a class="social-btn" href="#" aria-label="LinkedIn" onclick="event.preventDefault()"><i data-lucide="linkedin"></i></a>
-          <a class="social-btn" href="#" aria-label="Instagram" onclick="event.preventDefault()"><i data-lucide="instagram"></i></a>
+          <a class="social-btn" href="#" aria-label="Facebook" onclick="event.preventDefault()"><i data-lucide="globe"></i></a>
+          <a class="social-btn" href="#" aria-label="Twitter" onclick="event.preventDefault()"><i data-lucide="send"></i></a>
+          <a class="social-btn" href="#" aria-label="LinkedIn" onclick="event.preventDefault()"><i data-lucide="briefcase"></i></a>
+          <a class="social-btn" href="#" aria-label="Instagram" onclick="event.preventDefault()"><i data-lucide="camera"></i></a>
         </div>
       </div>
       <div class="footer-col">
@@ -472,203 +477,6 @@
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="js/supabase-config.js"></script>
-  <script src="js/supabase-client.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
-  <script>
-    // Landing page interactions
-    (function () {
-      const toggle = document.getElementById('menuToggle');
-      const mobileNav = document.getElementById('mobileNav');
-      toggle.addEventListener('click', () => {
-        const open = mobileNav.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.innerHTML = open ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
-        lucide.createIcons();
-      });
-      document.querySelectorAll('[data-mobile-nav]').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileNav.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.innerHTML = '<i data-lucide="menu"></i>';
-          lucide.createIcons();
-        });
-      });
-
-      // Contact form demo
-      const form = document.getElementById('contactForm');
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = form.name.value.trim();
-        const email = form.email.value.trim();
-        const message = form.message.value.trim();
-        let ok = true;
-        const setErr = (n, msg) => { const el = form.querySelector('[data-error-for="'+n+'"]'); if (el) el.textContent = msg; };
-        ['name','email','message'].forEach(n => setErr(n, ''));
-        if (!name) { setErr('name', 'Please enter your name.'); ok = false; }
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'Please enter a valid email address.'); ok = false; }
-        if (!message) { setErr('message', 'Please enter a message.'); ok = false; }
-        if (!ok) return;
-        form.reset();
-        App.showToast('Thanks for reaching out! This is a demo form — your message was not sent.', 'success', 'Message received');
-      });
-
-      // Glass nav scroll state
-      const siteHeader = document.getElementById('siteHeader');
-      const updateHeader = () => siteHeader.classList.toggle('scrolled', window.scrollY > 24);
-      window.addEventListener('scroll', updateHeader, { passive: true });
-      updateHeader();
-
-      // Scroll reveal
-      const revealTargets = document.querySelectorAll('.feature-card, .workflow-step, .role-card, .about-content, .about-visual, .contact-info, .contact-form-wrap, .section-heading');
-      revealTargets.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = ((i % 4) * 80) + 'ms'; });
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
-      }, { threshold: 0.12 });
-      revealTargets.forEach(el => io.observe(el));
-
-      // Subtle 3D tilt on hero card
-      const heroCard = document.querySelector('.hero-visual-card');
-      const heroVisual = document.querySelector('.hero-visual');
-      if (heroCard && heroVisual) {
-        heroVisual.addEventListener('mousemove', (e) => {
-          const r = heroVisual.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          heroCard.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
-        });
-        heroVisual.addEventListener('mouseleave', () => { heroCard.style.transform = ''; });
-      }
-
-      lucide.createIcons();
-    })();
-  </script>
-  <script>
-    // Subtle Three.js hero accent
-    (function () {
-      const canvas = document.getElementById('heroThreeCanvas');
-      if (!canvas || !window.THREE) return;
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-      camera.position.set(0, 0.2, 8);
-
-      const ambient = new THREE.AmbientLight(0xffffff, 0.9);
-      scene.add(ambient);
-      const key = new THREE.DirectionalLight(0x8fb6ff, 1.1);
-      key.position.set(3, 4, 5);
-      scene.add(key);
-      const fill = new THREE.PointLight(0x5eead4, 0.9, 30);
-      fill.position.set(-4, -2, 4);
-      scene.add(fill);
-
-      const group = new THREE.Group();
-      scene.add(group);
-
-      const ringMat = new THREE.MeshPhysicalMaterial({
-        color: 0x5b8def,
-        metalness: 0.25,
-        roughness: 0.18,
-        transparent: true,
-        opacity: 0.55,
-        clearcoat: 0.6
-      });
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.16, 32, 120), ringMat);
-      ring.position.set(1.2, 0.1, -0.5);
-      ring.rotation.x = 0.55;
-      ring.rotation.y = -0.35;
-      group.add(ring);
-
-      const ring2 = new THREE.Mesh(
-        new THREE.TorusGeometry(1.45, 0.06, 20, 100),
-        new THREE.MeshBasicMaterial({ color: 0x7dd3c7, transparent: true, opacity: 0.55 })
-      );
-      ring2.position.set(1.2, 0.1, -0.5);
-      ring2.rotation.x = 1.05;
-      ring2.rotation.y = 0.25;
-      group.add(ring2);
-
-      const core = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.55, 0),
-        new THREE.MeshPhysicalMaterial({ color: 0x3B6FE0, metalness: 0.15, roughness: 0.2, transparent: true, opacity: 0.85 })
-      );
-      core.position.set(1.2, 0.1, -0.2);
-      group.add(core);
-
-      const orbMat = new THREE.MeshBasicMaterial({ color: 0x3B6FE0, transparent: true, opacity: 0.35 });
-      const orbGeo = new THREE.SphereGeometry(0.08, 16, 16);
-      const orbs = [];
-      for (let i = 0; i < 18; i++) {
-        const orb = new THREE.Mesh(orbGeo, orbMat.clone());
-        const a = (i / 18) * Math.PI * 2;
-        const r = 2.1 + (i % 3) * 0.18;
-        orb.position.set(1.2 + Math.cos(a) * r, 0.1 + Math.sin(a) * r * 0.55, -0.5 + Math.sin(a * 1.3) * 0.25);
-        orb.material.opacity = 0.18 + (i % 4) * 0.06;
-        orb.userData = { a, r, speed: 0.002 + (i % 5) * 0.0005, yScale: 0.55 + (i % 2) * 0.1 };
-        group.add(orb);
-        orbs.push(orb);
-      }
-
-      // Soft floating dots
-      const dotsGeo = new THREE.BufferGeometry();
-      const dotCount = 50;
-      const positions = new Float32Array(dotCount * 3);
-      for (let i = 0; i < dotCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 8;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 5;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 2 - 1;
-      }
-      dotsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const dots = new THREE.Points(dotsGeo, new THREE.PointsMaterial({ color: 0x7aa7ff, size: 0.035, transparent: true, opacity: 0.55 }));
-      scene.add(dots);
-
-      let w = 0, h = 0, t = 0;
-      function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        w = Math.max(1, Math.floor(rect.width));
-        h = Math.max(1, Math.floor(rect.height));
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      }
-
-      function render() {
-        if (!reduceMotion) t += 0.008;
-        ring.rotation.z += reduceMotion ? 0 : 0.0025;
-        ring.rotation.y += reduceMotion ? 0 : 0.0015;
-        ring2.rotation.z -= reduceMotion ? 0 : 0.002;
-        ring2.rotation.x += reduceMotion ? 0 : 0.001;
-        core.rotation.x += reduceMotion ? 0 : 0.006;
-        core.rotation.y += reduceMotion ? 0 : 0.008;
-        core.position.y = 0.1 + Math.sin(t * 1.2) * 0.08;
-        orbs.forEach((orb) => {
-          const d = orb.userData;
-          if (!reduceMotion) d.a += d.speed;
-          orb.position.x = 1.2 + Math.cos(d.a) * d.r;
-          orb.position.y = 0.1 + Math.sin(d.a) * d.r * d.yScale;
-          orb.position.z = -0.5 + Math.sin(d.a * 1.3) * 0.25;
-        });
-        dots.rotation.y = t * 0.03;
-        dots.rotation.x = Math.sin(t * 0.2) * 0.02;
-        renderer.render(scene, camera);
-      }
-
-      function loop() {
-        render();
-        if (!reduceMotion) requestAnimationFrame(loop);
-      }
-
-      window.addEventListener('resize', resize, { passive: true });
-      resize();
-      render();
-      if (!reduceMotion) requestAnimationFrame(loop);
-    })();
-  </script>
+  <script src="js/landing.js"></script>
 </body>
 </html>

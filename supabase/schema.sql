@@ -507,3 +507,19 @@ create policy "counters_write" on public.counters for all using (public.is_admin
 grant execute on function public.next_counter(text) to authenticated;
 
 -- Convenience: allow receptionist to read doctor list already covered; allow admin to read all.
+
+-- Landing page contact messages
+create table if not exists public.contact_messages (
+  id bigint generated always as identity primary key,
+  name text not null,
+  email text not null,
+  message text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.contact_messages enable row level security;
+drop policy if exists "contact_messages_insert" on public.contact_messages;
+create policy "contact_messages_insert" on public.contact_messages
+  for insert to anon, authenticated with check (true);
+drop policy if exists "contact_messages_read_admin" on public.contact_messages;
+create policy "contact_messages_read_admin" on public.contact_messages
+  for select using (public.is_admin());
