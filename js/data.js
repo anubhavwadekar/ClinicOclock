@@ -27,7 +27,7 @@
       tagline: "Your Health, On Time.",
       phone: "",
       email: "",
-      address: "",
+      address: "Raipur, Chhattisgarh",
       timings: "Mon - Sat: 8:00 AM - 8:00 PM",
       workingDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
       appointmentDuration: 20,
