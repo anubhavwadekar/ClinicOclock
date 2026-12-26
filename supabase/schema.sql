@@ -90,6 +90,32 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Auto-create a patient record when a patient profile is created (self-signup).
+create or replace function public.handle_new_patient_profile()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  new_patient_id text;
+begin
+  if new.role = 'patient' and new.patient_id is null then
+    new_patient_id := 'P-' || lpad((floor(extract(epoch from now()))::bigint % 1000000)::text, 6, '0');
+    -- avoid rare collision
+    if exists (select 1 from public.patients where id = new_patient_id) then
+      new_patient_id := 'P-' || lpad((floor(extract(epoch from now())*1000)::bigint % 1000000)::text, 6, '0');
+    end if;
+    insert into public.patients (id, name, email, status, registered_on)
+    values (new_patient_id, coalesce(nullif(new.full_name,''), new.email, 'Patient'), new.email, 'Active', current_date)
+    on conflict (id) do nothing;
+    new.patient_id := new_patient_id;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_profile_patient_bootstrap on public.profiles;
+create trigger on_profile_patient_bootstrap
+  before insert on public.profiles
+  for each row execute function public.handle_new_patient_profile();
+
 -- ---------- Core tables ----------
 create table if not exists public.patients (
   id text primary key, -- e.g. P-1001

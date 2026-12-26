@@ -120,6 +120,56 @@
     return { ok: true, session, redirect: roleHome(session.role) };
   }
 
+  async function signUp({ name, email, password }) {
+    if (!configured()) {
+      return { ok: false, message: 'Backend is not configured. Add your Supabase URL and anon key in js/supabase-config.js.' };
+    }
+    const cleanEmail = String(email || '').trim();
+    const cleanName = String(name || '').trim();
+    const { data, error } = await sb().auth.signUp({
+      email: cleanEmail,
+      password: String(password || ''),
+      options: {
+        data: { full_name: cleanName, role: 'patient' }
+      }
+    });
+    if (error) return { ok: false, message: error.message || 'Could not create account.' };
+
+    // If email confirmation is enabled, there may be no active session yet.
+    const user = data.user;
+    const sessionObj = data.session;
+    if (!user) return { ok: false, message: 'Sign-up failed. Please try again.' };
+
+    // Create a basic patient record and link profile (best-effort; requires DB schema/RLS to allow)
+    // The profile row is auto-created by DB trigger. We try to create/link a patient record client-side.
+    if (sessionObj) {
+      try {
+        const patientId = 'P-' + Date.now().toString().slice(-6);
+        await sb().from('patients').insert({
+          id: patientId,
+          name: cleanName || cleanEmail,
+          email: cleanEmail,
+          status: 'Active',
+          registered_on: new Date().toISOString().slice(0,10)
+        });
+        await sb().from('profiles').update({ full_name: cleanName || cleanEmail, role: 'patient', patient_id: patientId }).eq('id', user.id);
+        const profile = await fetchProfile(user.id);
+        const appSession = sessionFromUserAndProfile(user, profile || { full_name: cleanName, role: 'patient', email: cleanEmail, patient_id: patientId });
+        setSession(appSession);
+        return { ok: true, session: appSession, redirect: roleHome('patient'), needsConfirmation: false };
+      } catch (e) {
+        // If RLS blocks patient creation, still allow login if session exists.
+        console.warn('[Auth] patient bootstrap failed', e);
+        const profile = await fetchProfile(user.id).catch(() => null);
+        const appSession = sessionFromUserAndProfile(user, profile || { full_name: cleanName, role: 'patient', email: cleanEmail });
+        setSession(appSession);
+        return { ok: true, session: appSession, redirect: roleHome(appSession.role), needsConfirmation: false };
+      }
+    }
+
+    return { ok: true, needsConfirmation: true, message: 'Account created. Please check your email to confirm your account, then sign in.' };
+  }
+
   async function logout(redirectTo) {
     try { if (configured()) await sb().auth.signOut(); } catch (e) { console.warn('[Auth] signOut', e); }
     clearSession();
@@ -170,6 +220,7 @@
   window.Auth = {
     init,
     login,
+    signUp,
     logout,
     getSession,
     getResolvedSession,

@@ -52,6 +52,15 @@
           </div>
 
           <form id="loginForm" novalidate>
+            <div class="form-group" id="nameGroup" style="display:none;">
+              <label class="form-label" for="fullName">Full name <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i data-lucide="user" class="input-icon"></i>
+                <input class="form-control has-icon-left" id="fullName" name="fullName" type="text" placeholder="Your full name" autocomplete="name">
+              </div>
+              <p class="form-error" data-error-for="fullName"></p>
+            </div>
+
             <div class="form-group">
               <label class="form-label" for="email">Email address <span class="req">*</span></label>
               <div class="input-wrap">
@@ -76,6 +85,15 @@
               <p class="form-error" data-error-for="password"></p>
             </div>
 
+            <div class="form-group" id="confirmPasswordGroup" style="display:none;">
+              <label class="form-label" for="confirmPassword">Confirm password <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i data-lucide="lock-keyhole" class="input-icon"></i>
+                <input class="form-control has-icon-left" id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password">
+              </div>
+              <p class="form-error" data-error-for="confirmPassword"></p>
+            </div>
+
             <div class="login-options">
               <label class="form-check">
                 <input type="checkbox" id="rememberMe" name="rememberMe">
@@ -85,6 +103,7 @@
             </div>
 
             <p class="form-error" id="loginGeneralError" style="margin-bottom:14px; min-height:1.2em;"></p>
+            <p id="loginSuccessMsg" style="display:none; margin-bottom:14px; font-size:0.875rem; color:#1FA971; min-height:1.2em;"></p>
 
             <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
               <i data-lucide="log-in"></i><span id="loginBtnText">Sign in</span>
@@ -93,7 +112,8 @@
 
           <div class="login-divider"><span>Account access</span></div>
           <div class="login-demo-note" id="accessNote">
-            <strong>Real accounts only.</strong> Use the email and password created by your clinic administrator in Supabase Auth. No demo accounts or dummy data are enabled.
+            <span id="accessNoteText"><strong>New here?</strong> Create a patient account to book appointments and view your records.</span>
+            <button type="button" class="forgot-link" id="toggleAuthModeBtn" style="margin-left:6px; font-weight:700;">Create account</button>
           </div>
         </div>
       </div>
@@ -137,10 +157,34 @@
       const form = document.getElementById('loginForm');
       const emailEl = document.getElementById('email');
       const passwordEl = document.getElementById('password');
+      const fullNameEl = document.getElementById('fullName');
+      const confirmPasswordEl = document.getElementById('confirmPassword');
       const generalError = document.getElementById('loginGeneralError');
+      const successMsg = document.getElementById('loginSuccessMsg');
       const rememberMe = document.getElementById('rememberMe');
       const loginBtn = document.getElementById('loginBtn');
       const loginBtnText = document.getElementById('loginBtnText');
+      let isSignUp = false;
+
+      function setMode(signUp) {
+        isSignUp = !!signUp;
+        document.getElementById('nameGroup').style.display = isSignUp ? '' : 'none';
+        document.getElementById('confirmPasswordGroup').style.display = isSignUp ? '' : 'none';
+        document.getElementById('forgotPasswordBtn').style.display = isSignUp ? 'none' : '';
+        loginBtnText.textContent = isSignUp ? 'Create account' : 'Sign in';
+        loginBtn.querySelector('i')?.setAttribute('data-lucide', isSignUp ? 'user-plus' : 'log-in');
+        document.querySelector('.login-card-header h2').textContent = isSignUp ? 'Create your account' : 'Welcome back';
+        document.querySelector('.login-card-header p').textContent = isSignUp ? 'Sign up to access the Clinic O\'Clock patient portal.' : 'Sign in to access your Clinic O\'Clock dashboard.';
+        document.getElementById('accessNoteText').innerHTML = isSignUp
+          ? '<strong>Already have an account?</strong> Sign in with your email and password.'
+          : '<strong>New here?</strong> Create a patient account to book appointments and view your records.';
+        document.getElementById('toggleAuthModeBtn').textContent = isSignUp ? 'Sign in' : 'Create account';
+        generalError.textContent = '';
+        successMsg.style.display = 'none';
+        successMsg.textContent = '';
+        lucide.createIcons();
+      }
+      document.getElementById('toggleAuthModeBtn').addEventListener('click', () => setMode(!isSignUp));
 
       // Setup notice
       if (!window.SUPABASE_CONFIGURED) {
@@ -181,20 +225,28 @@
       }
       function setLoading(loading) {
         loginBtn.disabled = loading;
-        loginBtnText.textContent = loading ? 'Signing in...' : 'Sign in';
+        loginBtnText.textContent = loading ? (isSignUp ? 'Creating account...' : 'Signing in...') : (isSignUp ? 'Create account' : 'Sign in');
       }
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
         generalError.textContent = '';
+        successMsg.style.display = 'none'; successMsg.textContent = '';
         setErr('email', '');
         setErr('password', '');
+        setErr('fullName', '');
+        setErr('confirmPassword', '');
         const email = emailEl.value.trim();
         const password = passwordEl.value;
+        const fullName = (fullNameEl?.value || '').trim();
+        const confirmPassword = (confirmPasswordEl?.value || '');
         let ok = true;
+        if (isSignUp && !fullName) { setErr('fullName', 'Full name is required.'); ok = false; }
         if (!email) { setErr('email', 'Email is required.'); ok = false; }
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'Enter a valid email address.'); ok = false; }
         if (!password) { setErr('password', 'Password is required.'); ok = false; }
+        else if (isSignUp && password.length < 6) { setErr('password', 'Password must be at least 6 characters.'); ok = false; }
+        if (isSignUp && confirmPassword !== password) { setErr('confirmPassword', 'Passwords do not match.'); ok = false; }
         if (!ok) return;
 
         if (!window.SUPABASE_CONFIGURED) {
@@ -204,6 +256,27 @@
 
         setLoading(true);
         try {
+          if (isSignUp) {
+            const result = await Auth.signUp({ name: fullName, email, password });
+            if (!result.ok) {
+              generalError.textContent = result.message;
+              setLoading(false);
+              return;
+            }
+            if (result.needsConfirmation) {
+              successMsg.style.display = 'block';
+              successMsg.textContent = result.message || 'Account created. Check your email to confirm, then sign in.';
+              setLoading(false);
+              setMode(false);
+              successMsg.style.display = 'block';
+              successMsg.textContent = 'Account created. Please check your email to confirm your account, then sign in.';
+              return;
+            }
+            App.showToast('Account created. Welcome to Clinic O\'Clock!', 'success', 'Welcome');
+            setTimeout(() => { window.location.href = result.redirect || 'patient-dashboard.html'; }, 400);
+            return;
+          }
+
           const result = await Auth.login(email, password);
           if (!result.ok) {
             generalError.textContent = result.message;
@@ -216,7 +289,7 @@
           setTimeout(() => { window.location.href = result.redirect; }, 350);
         } catch (err) {
           console.error(err);
-          generalError.textContent = 'Unable to sign in. Please check your connection and try again.';
+          generalError.textContent = isSignUp ? 'Unable to create account. Please try again.' : 'Unable to sign in. Please check your connection and try again.';
           setLoading(false);
         }
       });
