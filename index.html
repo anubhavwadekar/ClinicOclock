@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clinic O'Clock - Smart Clinic Management System. Manage patients, appointments, OPD queues, prescriptions, and billing with ease. Your Health, On Time.">
+  <title>Clinic O'Clock | Your Health, On Time.</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="landing-page">
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav">
+      <a class="brand" href="index.html" aria-label="Clinic O'Clock home">
+        <img src="assets/images/logo.svg" alt="Clinic O'Clock logo">
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="login.html"><i data-lucide="log-in"></i>Login</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <i data-lucide="menu"></i>
+      </button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a class="nav-link" href="#home" data-mobile-nav>Home</a>
+      <a class="nav-link" href="#features" data-mobile-nav>Features</a>
+      <a class="nav-link" href="#about" data-mobile-nav>About</a>
+      <a class="nav-link" href="#contact" data-mobile-nav>Contact</a>
+      <div class="mobile-nav-actions">
+        <a class="btn btn-primary btn-block" href="login.html"><i data-lucide="log-in"></i>Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Smart Clinic Management System
+        </div>
+        <h1>Your Health, <span class="highlight">On Time.</span></h1>
+        <p class="hero-desc">
+          Clinic O'Clock brings appointments, patient records, OPD queues, prescriptions, and billing into one modern platform—so your clinic runs smoothly and your patients feel cared for.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="login.html"><i data-lucide="arrow-right"></i>Get Started</a>
+          <a class="btn btn-outline" href="login.html?role=patient"><i data-lucide="user"></i>Patient Login</a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-item"><i data-lucide="shield-check"></i><span>Secure role-based access</span></div>
+          <div class="hero-trust-item"><i data-lucide="clock-3"></i><span>Faster OPD workflows</span></div>
+          <div class="hero-trust-item"><i data-lucide="heart-pulse"></i><span>Patient-first experience</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Clinic O'Clock dashboard preview">
+        <div class="hero-visual-card">
+          <div class="hero-mock-top">
+            <div>
+              <p class="mock-title">Today's Clinic Overview</p>
+              <p class="mock-sub">Friday, 26 December 2026</p>
+            </div>
+            <span class="badge badge-green"><span class="badge-dot"></span>Live</span>
+          </div>
+          <div class="hero-mock-stats">
+            <div class="mock-stat blue">
+              <p class="mock-stat-label">Appointments</p>
+              <p class="mock-stat-value">24</p>
+              <p class="mock-stat-note">+12% today</p>
+            </div>
+            <div class="mock-stat teal">
+              <p class="mock-stat-label">In Queue</p>
+              <p class="mock-stat-value">07</p>
+              <p class="mock-stat-note" style="color:#0D9488;">On track</p>
+            </div>
+            <div class="mock-stat amber">
+              <p class="mock-stat-label">Completed</p>
+              <p class="mock-stat-value">15</p>
+              <p class="mock-stat-note" style="color:#D97706;">2 in consult</p>
+            </div>
+          </div>
+          <div class="hero-mock-list">
+            <div class="mock-apt">
+              <div class="avatar blue">AS</div>
+              <div class="mock-apt-info">
+                <p class="mock-apt-name">Aarav Sharma</p>
+                <p class="mock-apt-meta">Dr. Rajesh Kumar • General Checkup</p>
+              </div>
+              <span class="mock-apt-time">09:00 AM</span>
+              <span class="badge badge-completed">Completed</span>
+            </div>
+            <div class="mock-apt">
+              <div class="avatar teal">RM</div>
+              <div class="mock-apt-info">
+                <p class="mock-apt-name">Rahul Mehta</p>
+                <p class="mock-apt-meta">Dr. Amit Deshmukh • Knee Pain</p>
+              </div>
+              <span class="mock-apt-time">10:00 AM</span>
+              <span class="badge badge-in-consultation">In Consultation</span>
+            </div>
+            <div class="mock-apt">
+              <div class="avatar amber">SK</div>
+              <div class="mock-apt-info">
+                <p class="mock-apt-name">Sneha Kulkarni</p>
+                <p class="mock-apt-meta">Dr. Rajesh Kumar • Migraine</p>
+              </div>
+              <span class="mock-apt-time">10:20 AM</span>
+              <span class="badge badge-waiting">Waiting</span>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card fc-queue">
+          <div class="fc-icon green"><i data-lucide="check-circle-2"></i></div>
+          <div>
+            <p class="fc-title">Queue running smoothly</p>
+            <p class="fc-sub">Next token: A-018</p>
+          </div>
+        </div>
+        <div class="floating-card fc-patients">
+          <div class="fc-icon blue"><i data-lucide="users"></i></div>
+          <div>
+            <p class="fc-title">1,200+ patients managed</p>
+            <p class="fc-sub">All records in one place</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-heading centered">
+        <p class="section-label">Features</p>
+        <h2 class="section-title">Everything your clinic needs, in one place</h2>
+        <p class="section-desc">From patient registration to prescriptions and billing, Clinic O'Clock simplifies every step of your clinic's day.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon blue"><i data-lucide="users"></i></div>
+          <h3>Patient Management</h3>
+          <p>Maintain complete patient profiles, medical history, and visit records in a secure, organized system.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon teal"><i data-lucide="stethoscope"></i></div>
+          <h3>Doctor Management</h3>
+          <p>Manage doctor profiles, specializations, schedules, availability, and consultation fees effortlessly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon amber"><i data-lucide="calendar-check"></i></div>
+          <h3>Appointment Scheduling</h3>
+          <p>Book, reschedule, and track appointments with a clear calendar and real-time status updates.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green"><i data-lucide="list-ordered"></i></div>
+          <h3>OPD Queue Management</h3>
+          <p>Streamline patient flow with token-based queues, live status, and doctor-wise queue tracking.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon purple"><i data-lucide="file-prescription"></i></div>
+          <h3>Digital Prescriptions</h3>
+          <p>Create clear digital prescriptions with medicines, dosage, instructions, and printable previews.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon rose"><i data-lucide="receipt"></i></div>
+          <h3>Billing Management</h3>
+          <p>Generate invoices, apply discounts and taxes, track payments, and keep billing transparent.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon cyan"><i data-lucide="user-round"></i></div>
+          <h3>Patient Portal</h3>
+          <p>Give patients access to appointments, prescriptions, medical history, and bills in one friendly portal.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon slate"><i data-lucide="bar-chart-3"></i></div>
+          <h3>Reports &amp; Analytics</h3>
+          <p>Understand clinic performance with visual reports on appointments, revenue, and patient trends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-heading centered">
+        <p class="section-label">How It Works</p>
+        <h2 class="section-title">A simple workflow for a smoother clinic day</h2>
+        <p class="section-desc">Clinic O'Clock keeps every step connected—from the moment a patient registers to the moment they leave with a prescription.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Register</h3>
+          <p>Create a patient profile with essential details and medical history in minutes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Book Appointment</h3>
+          <p>Schedule a visit with the right doctor at a convenient time slot.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Consult Doctor</h3>
+          <p>Manage the OPD queue and consultations with real-time status tracking.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Access Prescription</h3>
+          <p>Share digital prescriptions and keep records available for future visits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+      <div class="benefits-grid">
+        <div class="benefits-visual">
+          <div class="benefit-mock-row">
+            <div class="bm-icon" style="background:#EFF6FF;color:#2563EB;"><i data-lucide="calendar-days"></i></div>
+            <div>
+              <p class="bm-title">Appointments organized</p>
+              <p class="bm-sub">Clear schedules for doctors and staff</p>
+            </div>
+            <span class="badge badge-green bm-pill">On track</span>
+          </div>
+          <div class="benefit-mock-row">
+            <div class="bm-icon" style="background:#F0FDFA;color:#0D9488;"><i data-lucide="folder-heart"></i></div>
+            <div>
+              <p class="bm-title">Digital patient records</p>
+              <p class="bm-sub">History, prescriptions, and bills in one place</p>
+            </div>
+            <span class="badge badge-blue bm-pill">Centralized</span>
+          </div>
+          <div class="benefit-mock-row">
+            <div class="bm-icon" style="background:#FFF7ED;color:#EA580C;"><i data-lucide="clock-3"></i></div>
+            <div>
+              <p class="bm-title">Reduced waiting time</p>
+              <p class="bm-sub">Token-based OPD queue management</p>
+            </div>
+            <span class="badge badge-amber bm-pill">Faster flow</span>
+          </div>
+          <div class="benefit-mock-row">
+            <div class="bm-icon" style="background:#F0FDF4;color:#16A34A;"><i data-lucide="shield-check"></i></div>
+            <div>
+              <p class="bm-title">Reliable clinic operations</p>
+              <p class="bm-sub">Role-based access for your team</p>
+            </div>
+            <span class="badge badge-green bm-pill">Secure</span>
+          </div>
+        </div>
+        <div class="benefits-content">
+          <p class="section-label">Benefits</p>
+          <h2 class="section-title">Built to make clinic management calmer and more efficient</h2>
+          <p class="section-desc">Clinic O'Clock helps clinics spend less time on paperwork and more time on patient care.</p>
+          <div class="benefit-list">
+            <div class="benefit-item">
+              <div class="benefit-check"><i data-lucide="check"></i></div>
+              <div>
+                <h4>Simplified clinic operations</h4>
+                <p>Manage daily tasks—from registration to billing—through one connected system.</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-check"><i data-lucide="check"></i></div>
+              <div>
+                <h4>Digital patient records</h4>
+                <p>Keep patient details, visit history, and prescriptions organized and easy to access.</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-check"><i data-lucide="check"></i></div>
+              <div>
+                <h4>Efficient appointment management</h4>
+                <p>Reduce scheduling confusion with clear time slots, statuses, and queue visibility.</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-check"><i data-lucide="check"></i></div>
+              <div>
+                <h4>Centralised clinic administration</h4>
+                <p>Give admins, doctors, receptionists, and patients the right tools for their role.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content">
+          <p class="section-label">About Clinic O'Clock</p>
+          <h2 class="section-title">A modern system designed around real clinic workflows</h2>
+          <p class="section-desc">
+            Clinic O'Clock is a smart clinic management system built to help healthcare practices deliver timely, organized, and patient-friendly care. It brings front desk operations, doctor workflows, and patient access together in one clean experience.
+          </p>
+          <p class="section-desc">
+            Whether you're managing a busy OPD queue or keeping track of prescriptions and billing, Clinic O'Clock keeps your clinic on schedule—because every minute matters.
+          </p>
+          <div class="about-points">
+            <div class="about-point"><i data-lucide="check-circle-2"></i><span>Patient-first design</span></div>
+            <div class="about-point"><i data-lucide="check-circle-2"></i><span>Role-based dashboards</span></div>
+            <div class="about-point"><i data-lucide="check-circle-2"></i><span>Clear OPD visibility</span></div>
+            <div class="about-point"><i data-lucide="check-circle-2"></i><span>Ready for future integration</span></div>
+          </div>
+        </div>
+        <div class="about-panel">
+          <h3>Care that runs on time.</h3>
+          <p>
+            We believe clinics work best when information flows smoothly. Clinic O'Clock reduces administrative friction so doctors can focus on consultations and patients can feel confident about their care journey.
+          </p>
+          <div class="about-stats">
+            <div>
+              <p class="about-stat-value">10+</p>
+              <p class="about-stat-label">Core modules</p>
+            </div>
+            <div>
+              <p class="about-stat-value">4</p>
+              <p class="about-stat-label">Role-based portals</p>
+            </div>
+            <div>
+              <p class="about-stat-value">100%</p>
+              <p class="about-stat-label">Workflow-focused</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">Get in touch with Clinic O'Clock</h2>
+        <p class="section-desc">Have questions or want to see how Clinic O'Clock can fit your clinic? We'd love to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="contact-card-icon"><i data-lucide="map-pin"></i></div>
+            <div>
+              <h4>Visit us</h4>
+              <p>2nd Floor, Shree Medical Plaza,<br>FC Road, Pune, Maharashtra 411004</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i data-lucide="phone"></i></div>
+            <div>
+              <h4>Call us</h4>
+              <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+              <p>Mon - Sat, 8:00 AM - 8:00 PM</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i data-lucide="mail"></i></div>
+            <div>
+              <h4>Email us</h4>
+              <p><a href="mailto:care@clinicoclock.com">care@clinicoclock.com</a></p>
+              <p>We usually respond within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-card">
+          <h3>Send a message</h3>
+          <p>Fill out the form and our team will get back to you.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="contactName">Full name <span class="req">*</span></label>
+                <input class="form-control" id="contactName" name="name" type="text" placeholder="Your name" required>
+                <p class="form-error" data-error-for="name"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contactEmail">Email address <span class="req">*</span></label>
+                <input class="form-control" id="contactEmail" name="email" type="email" placeholder="you@example.com" required>
+                <p class="form-error" data-error-for="email"></p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactPhone">Phone number</label>
+              <input class="form-control" id="contactPhone" name="phone" type="tel" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactMessage">Message <span class="req">*</span></label>
+              <textarea class="form-control" id="contactMessage" name="message" placeholder="How can we help you?" required></textarea>
+              <p class="form-error" data-error-for="message"></p>
+            </div>
+            <button type="submit" class="btn btn-primary"><i data-lucide="send"></i>Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo-light.svg" alt="Clinic O'Clock logo">
+        <p>Clinic O'Clock is a smart clinic management system that helps healthcare teams deliver timely, organized, and patient-friendly care.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#" aria-label="Facebook" onclick="event.preventDefault()"><i data-lucide="facebook"></i></a>
+          <a class="social-btn" href="#" aria-label="Twitter" onclick="event.preventDefault()"><i data-lucide="twitter"></i></a>
+          <a class="social-btn" href="#" aria-label="LinkedIn" onclick="event.preventDefault()"><i data-lucide="linkedin"></i></a>
+          <a class="social-btn" href="#" aria-label="Instagram" onclick="event.preventDefault()"><i data-lucide="instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Portals</h4>
+        <ul class="footer-links">
+          <li><a href="login.html?role=admin">Admin Login</a></li>
+          <li><a href="login.html?role=doctor">Doctor Login</a></li>
+          <li><a href="login.html?role=receptionist">Receptionist Login</a></li>
+          <li><a href="login.html?role=patient">Patient Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li><i data-lucide="map-pin"></i><span>2nd Floor, Shree Medical Plaza, FC Road, Pune, Maharashtra 411004</span></li>
+          <li><i data-lucide="phone"></i><span>+91 98765 43210</span></li>
+          <li><i data-lucide="mail"></i><span>care@clinicoclock.com</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Clinic O'Clock. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#" onclick="event.preventDefault()">Privacy Policy</a>
+        <a href="#" onclick="event.preventDefault()">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Landing page interactions
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      toggle.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.innerHTML = open ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+        lucide.createIcons();
+      });
+      document.querySelectorAll('[data-mobile-nav]').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.innerHTML = '<i data-lucide="menu"></i>';
+          lucide.createIcons();
+        });
+      });
+
+      // Contact form demo
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        let ok = true;
+        const setErr = (n, msg) => { const el = form.querySelector('[data-error-for="'+n+'"]'); if (el) el.textContent = msg; };
+        ['name','email','message'].forEach(n => setErr(n, ''));
+        if (!name) { setErr('name', 'Please enter your name.'); ok = false; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'Please enter a valid email address.'); ok = false; }
+        if (!message) { setErr('message', 'Please enter a message.'); ok = false; }
+        if (!ok) return;
+        form.reset();
+        App.showToast('Thanks for reaching out! This is a demo form — your message was not sent.', 'success', 'Message received');
+      });
+
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

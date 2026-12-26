@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard | Clinic O'Clock</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body" data-page="doctor-dashboard.html">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="doctor-dashboard.html" class="brand"><img src="assets/images/logo-light.svg" alt="Clinic O'Clock"></a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Doctor Portal</p>
+        <a class="sidebar-link" data-page="doctor-dashboard.html" href="doctor-dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a class="sidebar-link" data-page="appointments.html" href="appointments.html"><i data-lucide="calendar-check"></i><span>My Appointments</span></a>
+        <a class="sidebar-link" data-page="queue.html" href="queue.html"><i data-lucide="list-ordered"></i><span>OPD Queue</span></a>
+        <a class="sidebar-link" data-page="patients.html" href="patients.html"><i data-lucide="users"></i><span>Patients</span></a>
+        <a class="sidebar-link" data-page="prescriptions.html" href="prescriptions.html"><i data-lucide="file-prescription"></i><span>Prescriptions</span></a>
+        <p class="nav-section-label">Account</p>
+        <a class="sidebar-link" data-page="settings.html" href="settings.html#profile"><i data-lucide="user"></i><span>My Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="sidebarAvatar">RK</div>
+          <div style="min-width:0;">
+            <p class="sidebar-user-name" id="sidebarUserName">Dr. Rajesh Kumar</p>
+            <p class="sidebar-user-role" id="sidebarUserRole">Doctor</p>
+          </div>
+        </div>
+        <a class="sidebar-link logout-link" href="#" data-logout><i data-lucide="log-out"></i><span>Logout</span></a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div>
+            <p class="page-breadcrumb">Clinic O'Clock <span>/</span> Doctor</p>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-date" id="topbarDate"></span>
+          <div class="topbar-avatar" id="topbarAvatar">RK</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="page-header-title" id="doctorWelcome">Welcome back, Doctor</h2>
+            <p class="page-header-sub">Here's your schedule and patient queue for today.</p>
+          </div>
+          <div class="page-header-actions">
+            <a class="btn btn-primary" href="prescriptions.html?action=add"><i data-lucide="file-plus-2"></i>Create Prescription</a>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card tint-blue">
+            <div><p class="stat-label">Today's Appointments</p><p class="stat-value" id="docStatToday">0</p><p class="stat-meta">Scheduled for today</p></div>
+            <div class="stat-icon blue"><i data-lucide="calendar-check"></i></div>
+          </div>
+          <div class="stat-card tint-amber">
+            <div><p class="stat-label">Waiting Patients</p><p class="stat-value" id="docStatWaiting">0</p><p class="stat-meta">In your queue</p></div>
+            <div class="stat-icon amber"><i data-lucide="clock-3"></i></div>
+          </div>
+          <div class="stat-card tint-green">
+            <div><p class="stat-label">Completed Today</p><p class="stat-value" id="docStatCompleted">0</p><p class="stat-meta">Consultations completed</p></div>
+            <div class="stat-icon green"><i data-lucide="check-circle-2"></i></div>
+          </div>
+          <div class="stat-card tint-teal">
+            <div><p class="stat-label">Upcoming</p><p class="stat-value" id="docStatUpcoming">0</p><p class="stat-meta">Upcoming appointments</p></div>
+            <div class="stat-icon teal"><i data-lucide="calendar-days"></i></div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Today's Schedule</h3>
+                <p class="card-subtitle">Your appointments for today</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="appointments.html">View all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Time</th><th>Patient</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="doctorTodayTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">OPD Queue</h3>
+                <p class="card-subtitle">Patients waiting for you</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="queue.html">Open queue</a>
+            </div>
+            <div class="card-body" style="padding-top:16px;">
+              <div class="queue-list" id="doctorQueueList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Upcoming Appointments</h3>
+              <p class="card-subtitle">Your next scheduled visits</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="simple-list" id="doctorUpcomingList"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

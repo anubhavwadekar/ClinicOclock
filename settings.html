@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Clinic O'Clock</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body" data-page="settings.html">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><a href="admin-dashboard.html" class="brand"><img src="assets/images/logo-light.svg" alt="Clinic O'Clock"></a><button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button></div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+      <div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-user-avatar" id="sidebarAvatar">U</div><div style="min-width:0;"><p class="sidebar-user-name" id="sidebarUserName">User</p><p class="sidebar-user-role" id="sidebarUserRole">Role</p></div></div><a class="sidebar-link logout-link" href="#" data-logout><i data-lucide="log-out"></i><span>Logout</span></a></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button><div><p class="page-breadcrumb">Clinic O'Clock <span>/</span> Settings</p><h1 class="page-title" id="pageTitle">Settings</h1></div></div>
+        <div class="topbar-right"><span class="topbar-date" id="topbarDate"></span><div class="topbar-avatar" id="topbarAvatar">U</div></div>
+      </header>
+      <main class="page-content">
+        <div class="page-header">
+          <div><h2 class="page-header-title" id="settingsTitle">Settings</h2><p class="page-header-sub" id="settingsSub">Manage your profile and clinic settings.</p></div>
+        </div>
+
+        <div class="settings-layout">
+          <div class="settings-nav" id="settingsNav">
+            <button class="settings-nav-btn active" data-settings-tab="profile"><i data-lucide="user"></i>My Profile</button>
+            <button class="settings-nav-btn" data-settings-tab="clinic" id="clinicTabBtn"><i data-lucide="building-2"></i>Clinic Settings</button>
+            <button class="settings-nav-btn" data-settings-tab="appointments" id="apptTabBtn"><i data-lucide="calendar-clock"></i>Appointments</button>
+            <button class="settings-nav-btn" data-settings-tab="billing" id="billingTabBtn"><i data-lucide="receipt"></i>Billing Config</button>
+          </div>
+
+          <div>
+            <div class="settings-panel active" id="settings-profile">
+              <div class="card">
+                <div class="card-header"><div><h3 class="card-title">My Profile</h3><p class="card-subtitle">Your account details.</p></div></div>
+                <div class="card-body">
+                  <form id="profileForm" novalidate>
+                    <div class="form-row">
+                      <div class="form-group"><label class="form-label">Full name</label><input class="form-control" id="profileName"></div>
+                      <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="profileEmail" type="email"></div>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="profilePhone"></div>
+                      <div class="form-group"><label class="form-label">Role</label><input class="form-control" id="profileRole" readonly></div>
+                    </div>
+                    <div class="form-group" id="profileAddressGroup"><label class="form-label">Address</label><input class="form-control" id="profileAddress"></div>
+                    <div class="form-group" id="profileNotesGroup" style="margin-bottom:0;"><label class="form-label" id="profileNotesLabel">Notes</label><textarea class="form-control" id="profileNotes"></textarea></div>
+                  </form>
+                </div>
+                <div class="card-footer" style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" id="saveProfileBtn"><i data-lucide="save"></i>Save Profile</button></div>
+              </div>
+            </div>
+
+            <div class="settings-panel" id="settings-clinic">
+              <div class="card">
+                <div class="card-header"><div><h3 class="card-title">Clinic Settings</h3><p class="card-subtitle">Basic clinic information used across the system.</p></div></div>
+                <div class="card-body">
+                  <form id="clinicForm">
+                    <div class="form-row">
+                      <div class="form-group"><label class="form-label">Clinic name</label><input class="form-control" id="clinicName"></div>
+                      <div class="form-group"><label class="form-label">Tagline</label><input class="form-control" id="clinicTagline"></div>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="clinicPhone"></div>
+                      <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="clinicEmail"></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Address</label><textarea class="form-control" id="clinicAddress"></textarea></div>
+                    <div class="form-row">
+                      <div class="form-group"><label class="form-label">Clinic timings</label><input class="form-control" id="clinicTimings" placeholder="Mon - Sat: 8:00 AM - 8:00 PM"></div>
+                      <div class="form-group"><label class="form-label">Working days</label><input class="form-control" id="clinicWorkingDays" placeholder="Monday, Tuesday, ..."></div>
+                    </div>
+                  </form>
+                </div>
+                <div class="card-footer" style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" id="saveClinicBtn"><i data-lucide="save"></i>Save Clinic Settings</button></div>
+              </div>
+            </div>
+
+            <div class="settings-panel" id="settings-appointments">
+              <div class="card">
+                <div class="card-header"><div><h3 class="card-title">Appointment Settings</h3><p class="card-subtitle">Configure scheduling defaults.</p></div></div>
+                <div class="card-body">
+                  <div class="form-row">
+                    <div class="form-group"><label class="form-label">Default appointment duration (minutes)</label><input class="form-control" id="settingApptDuration" type="number" min="5" step="5"></div>
+                    <div class="form-group"><label class="form-label">Default consultation fee (₹)</label><input class="form-control" id="settingConsultFee" type="number" min="0"></div>
+                  </div>
+                  <p class="form-hint">These defaults are used in booking and billing flows.</p>
+                </div>
+                <div class="card-footer" style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" id="saveApptSettingsBtn"><i data-lucide="save"></i>Save Appointment Settings</button></div>
+              </div>
+            </div>
+
+            <div class="settings-panel" id="settings-billing">
+              <div class="card">
+                <div class="card-header"><div><h3 class="card-title">Billing Configuration</h3><p class="card-subtitle">Invoice defaults for the clinic.</p></div></div>
+                <div class="card-body">
+                  <div class="form-row">
+                    <div class="form-group"><label class="form-label">Invoice prefix</label><input class="form-control" id="settingInvoicePrefix" placeholder="INV-"></div>
+                    <div class="form-group"><label class="form-label">Default tax (%)</label><input class="form-control" id="settingTax" type="number" min="0" step="0.5"></div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group" style="margin-bottom:0;"><label class="form-label">Currency</label><input class="form-control" id="settingCurrency" value="INR"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label class="form-label">Clinic logo</label><input class="form-control" value="assets/images/logo.svg" readonly><p class="form-hint">Logo asset is used from the project assets folder.</p></div>
+                  </div>
+                </div>
+                <div class="card-footer" style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" id="saveBillingSettingsBtn"><i data-lucide="save"></i>Save Billing Settings</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

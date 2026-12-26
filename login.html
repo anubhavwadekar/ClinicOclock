@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to Clinic O'Clock - Smart Clinic Management System.">
+  <title>Login | Clinic O'Clock</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="login-page">
+    <aside class="login-side">
+      <div class="login-side-brand">
+        <a href="index.html" aria-label="Clinic O'Clock home">
+          <img src="assets/images/logo-light.svg" alt="Clinic O'Clock logo">
+        </a>
+      </div>
+      <div class="login-side-content">
+        <p class="section-label" style="color:#A9C7F7;"><span style="display:inline-block;width:24px;height:3px;background:#5FD3C2;border-radius:2px;margin-right:8px;vertical-align:middle;"></span>Smart Clinic Management</p>
+        <h1>Your clinic,<br>running on time.</h1>
+        <p>Manage appointments, patients, queues, prescriptions, and billing from one secure, role-based platform built for modern clinics.</p>
+        <div class="login-side-features">
+          <div class="login-side-feature"><span class="check"><i data-lucide="check"></i></span><span>Role-based dashboards for your whole team</span></div>
+          <div class="login-side-feature"><span class="check"><i data-lucide="check"></i></span><span>Real-time OPD queue & appointment tracking</span></div>
+          <div class="login-side-feature"><span class="check"><i data-lucide="check"></i></span><span>Digital prescriptions and billing records</span></div>
+          <div class="login-side-feature"><span class="check"><i data-lucide="check"></i></span><span>A friendly portal for your patients</span></div>
+        </div>
+      </div>
+      <div class="login-side-footer">
+        <p>&copy; 2026 Clinic O'Clock. Your Health, On Time.</p>
+      </div>
+    </aside>
+
+    <main class="login-main">
+      <div class="login-card">
+        <div class="login-card-header">
+          <a class="back-link" href="index.html"><i data-lucide="arrow-left"></i>Back to home</a>
+          <h2>Welcome back</h2>
+          <p>Sign in to access your Clinic O'Clock dashboard.</p>
+        </div>
+
+        <div class="login-form-card">
+          <div id="setupNotice" class="setup-notice" style="display:none;">
+            <div class="setup-notice-icon"><i data-lucide="database"></i></div>
+            <div>
+              <p class="setup-notice-title">Backend not connected</p>
+              <p class="setup-notice-text">Add your Supabase URL and anon key in <code>js/supabase-config.js</code>, then run <code>supabase/schema.sql</code> in Supabase. See <code>supabase/README.md</code> for setup.</p>
+            </div>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="email">Email address <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i data-lucide="mail" class="input-icon"></i>
+                <input class="form-control has-icon-left" id="email" name="email" type="email" placeholder="you@clinicoclock.com" autocomplete="username" required>
+              </div>
+              <p class="form-error" data-error-for="email"></p>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+                <label class="form-label" for="password" style="margin-bottom:0;">Password <span class="req">*</span></label>
+                <button type="button" class="forgot-link" id="forgotPasswordBtn">Forgot password?</button>
+              </div>
+              <div class="input-wrap">
+                <i data-lucide="lock" class="input-icon"></i>
+                <input class="form-control has-icon-left has-icon-right" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="input-affix-btn" id="togglePassword" aria-label="Show password">
+                  <i data-lucide="eye" id="togglePasswordIcon"></i>
+                </button>
+              </div>
+              <p class="form-error" data-error-for="password"></p>
+            </div>
+
+            <div class="login-options">
+              <label class="form-check">
+                <input type="checkbox" id="rememberMe" name="rememberMe">
+                <span>Remember me</span>
+              </label>
+              <span class="text-sm text-muted">Secure sign-in via Supabase</span>
+            </div>
+
+            <p class="form-error" id="loginGeneralError" style="margin-bottom:14px; min-height:1.2em;"></p>
+
+            <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+              <i data-lucide="log-in"></i><span id="loginBtnText">Sign in</span>
+            </button>
+          </form>
+
+          <div class="login-divider"><span>Account access</span></div>
+          <div class="login-demo-note" id="accessNote">
+            <strong>Real accounts only.</strong> Use the email and password created by your clinic administrator in Supabase Auth. No demo accounts or dummy data are enabled.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot password modal -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="forgotTitle">Reset password</h3>
+          <p class="modal-subtitle">We'll send a password reset link to your email.</p>
+        </div>
+        <button class="modal-close" data-close-modal="forgotModal" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="forgotEmail">Email address</label>
+          <input class="form-control" id="forgotEmail" type="email" placeholder="you@clinicoclock.com">
+          <p class="form-error" id="forgotError"></p>
+          <p class="form-hint">If your account exists, you'll receive a reset email from Supabase.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close-modal="forgotModal">Cancel</button>
+        <button class="btn btn-primary" id="forgotSubmitBtn">Send reset link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const emailEl = document.getElementById('email');
+      const passwordEl = document.getElementById('password');
+      const generalError = document.getElementById('loginGeneralError');
+      const rememberMe = document.getElementById('rememberMe');
+      const loginBtn = document.getElementById('loginBtn');
+      const loginBtnText = document.getElementById('loginBtnText');
+
+      // Setup notice
+      if (!window.SUPABASE_CONFIGURED) {
+        document.getElementById('setupNotice').style.display = 'flex';
+      }
+
+      // Prefill remembered email
+      try {
+        const remembered = JSON.parse(localStorage.getItem('clinicOclockRemember') || 'null');
+        if (remembered && remembered.email) {
+          emailEl.value = remembered.email;
+          rememberMe.checked = true;
+        }
+      } catch (e) {}
+
+      // If already logged in, go to dashboard
+      (async () => {
+        try {
+          const session = await Auth.getResolvedSession();
+          if (session) window.location.replace(Auth.roleHome(session.role));
+        } catch (e) { /* ignore */ }
+      })();
+
+      // Toggle password
+      document.getElementById('togglePassword').addEventListener('click', function () {
+        const isHidden = passwordEl.type === 'password';
+        passwordEl.type = isHidden ? 'text' : 'password';
+        this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        this.innerHTML = isHidden ? '<i data-lucide="eye-off"></i>' : '<i data-lucide="eye"></i>';
+        lucide.createIcons();
+      });
+
+      function setErr(name, msg) {
+        const el = form.querySelector('[data-error-for="' + name + '"]');
+        if (el) el.textContent = msg || '';
+        const field = form.elements.namedItem(name);
+        if (field) field.classList.toggle('error', !!msg);
+      }
+      function setLoading(loading) {
+        loginBtn.disabled = loading;
+        loginBtnText.textContent = loading ? 'Signing in...' : 'Sign in';
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        generalError.textContent = '';
+        setErr('email', '');
+        setErr('password', '');
+        const email = emailEl.value.trim();
+        const password = passwordEl.value;
+        let ok = true;
+        if (!email) { setErr('email', 'Email is required.'); ok = false; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'Enter a valid email address.'); ok = false; }
+        if (!password) { setErr('password', 'Password is required.'); ok = false; }
+        if (!ok) return;
+
+        if (!window.SUPABASE_CONFIGURED) {
+          generalError.textContent = 'Backend is not configured yet. Add your Supabase URL and anon key in js/supabase-config.js.';
+          return;
+        }
+
+        setLoading(true);
+        try {
+          const result = await Auth.login(email, password);
+          if (!result.ok) {
+            generalError.textContent = result.message;
+            setLoading(false);
+            return;
+          }
+          if (rememberMe.checked) localStorage.setItem('clinicOclockRemember', JSON.stringify({ email }));
+          else localStorage.removeItem('clinicOclockRemember');
+          App.showToast('Welcome to Clinic O\'Clock!', 'success', 'Signed in');
+          setTimeout(() => { window.location.href = result.redirect; }, 350);
+        } catch (err) {
+          console.error(err);
+          generalError.textContent = 'Unable to sign in. Please check your connection and try again.';
+          setLoading(false);
+        }
+      });
+
+      // Forgot password
+      document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
+        document.getElementById('forgotEmail').value = emailEl.value.trim();
+        App.openModal('forgotModal');
+      });
+      document.getElementById('forgotSubmitBtn').addEventListener('click', async () => {
+        const v = document.getElementById('forgotEmail').value.trim();
+        const err = document.getElementById('forgotError');
+        if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'Enter a valid email address.'; return; }
+        err.textContent = '';
+        if (!window.SUPABASE_CONFIGURED) { err.textContent = 'Configure Supabase first.'; return; }
+        try {
+          const { error } = await window.sb.auth.resetPasswordForEmail(v, { redirectTo: window.location.origin + window.location.pathname.replace('login.html','login.html') });
+          if (error) throw error;
+          App.closeModal('forgotModal');
+          App.showToast('Password reset email sent (if the account exists).', 'success', 'Check your email');
+          document.getElementById('forgotEmail').value = '';
+        } catch (e) {
+          err.textContent = e.message || 'Could not send reset email.';
+        }
+      });
+
+      // Modal closers (login page doesn't call initShell)
+      App.qsa('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => { const id = btn.getAttribute('data-close-modal'); if (id) App.closeModal(id); });
+      });
+      document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) { overlay.classList.remove('open'); document.body.style.overflow=''; } });
+      });
+
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

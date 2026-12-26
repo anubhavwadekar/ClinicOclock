@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receptionist Dashboard | Clinic O'Clock</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body" data-page="receptionist-dashboard.html">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="receptionist-dashboard.html" class="brand"><img src="assets/images/logo-light.svg" alt="Clinic O'Clock"></a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Reception</p>
+        <a class="sidebar-link" data-page="receptionist-dashboard.html" href="receptionist-dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a class="sidebar-link" data-page="patients.html" href="patients.html"><i data-lucide="users"></i><span>Patients</span></a>
+        <a class="sidebar-link" data-page="appointments.html" href="appointments.html"><i data-lucide="calendar-check"></i><span>Appointments</span></a>
+        <a class="sidebar-link" data-page="queue.html" href="queue.html"><i data-lucide="list-ordered"></i><span>OPD Queue</span></a>
+        <a class="sidebar-link" data-page="billing.html" href="billing.html"><i data-lucide="receipt"></i><span>Billing</span></a>
+        <p class="nav-section-label">Account</p>
+        <a class="sidebar-link" data-page="settings.html" href="settings.html#profile"><i data-lucide="user"></i><span>My Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="sidebarAvatar">AV</div>
+          <div style="min-width:0;">
+            <p class="sidebar-user-name" id="sidebarUserName">Anita Verma</p>
+            <p class="sidebar-user-role" id="sidebarUserRole">Receptionist</p>
+          </div>
+        </div>
+        <a class="sidebar-link logout-link" href="#" data-logout><i data-lucide="log-out"></i><span>Logout</span></a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div>
+            <p class="page-breadcrumb">Clinic O'Clock <span>/</span> Reception</p>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <i data-lucide="search"></i>
+            <input type="text" id="globalSearch" placeholder="Search patients..." aria-label="Search">
+          </div>
+          <span class="topbar-date" id="topbarDate"></span>
+          <div class="topbar-avatar" id="topbarAvatar">AV</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="page-header-title">Reception Desk</h2>
+            <p class="page-header-sub">Manage registrations, appointments, queue, and billing from one place.</p>
+          </div>
+          <div class="page-header-actions">
+            <a class="btn btn-outline" href="patients.html?action=add"><i data-lucide="user-plus"></i>Register Patient</a>
+            <a class="btn btn-primary" href="appointments.html?action=add"><i data-lucide="calendar-plus"></i>Book Appointment</a>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card tint-amber">
+            <div><p class="stat-label">Today's Appointments</p><p class="stat-value" id="recepStatToday">0</p><p class="stat-meta">Scheduled for today</p></div>
+            <div class="stat-icon amber"><i data-lucide="calendar-check"></i></div>
+          </div>
+          <div class="stat-card tint-blue">
+            <div><p class="stat-label">Registered Patients</p><p class="stat-value" id="recepStatPatients">0</p><p class="stat-meta">Total patient records</p></div>
+            <div class="stat-icon blue"><i data-lucide="users"></i></div>
+          </div>
+          <div class="stat-card tint-teal">
+            <div><p class="stat-label">Waiting Patients</p><p class="stat-value" id="recepStatWaiting">0</p><p class="stat-meta">Currently in OPD queue</p></div>
+            <div class="stat-icon teal"><i data-lucide="clock-3"></i></div>
+          </div>
+          <div class="stat-card tint-yellow">
+            <div><p class="stat-label">Pending Payments</p><p class="stat-value" id="recepStatPendingPayments">0</p><p class="stat-meta">Invoices needing attention</p></div>
+            <div class="stat-icon yellow"><i data-lucide="indian-rupee"></i></div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Today's Appointments</h3>
+                <p class="card-subtitle">Appointments scheduled for today</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="appointments.html">View all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="recepTodayTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Queue Snapshot</h3>
+                <p class="card-subtitle">Active patients in queue</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="queue.html">Manage queue</a>
+            </div>
+            <div class="card-body" style="padding-top:16px;">
+              <div class="queue-list" id="recepQueueList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Quick Actions</h3>
+              <p class="card-subtitle">Common front desk tasks</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="quick-actions" style="grid-template-columns: repeat(4, 1fr);">
+              <a class="quick-action" href="patients.html?action=add">
+                <div class="quick-action-icon" style="background:#EFF6FF;color:#2563EB;"><i data-lucide="user-plus"></i></div>
+                <span>Register Patient</span>
+              </a>
+              <a class="quick-action" href="appointments.html?action=add">
+                <div class="quick-action-icon" style="background:#FFF7ED;color:#EA580C;"><i data-lucide="calendar-plus"></i></div>
+                <span>Book Appointment</span>
+              </a>
+              <a class="quick-action" href="queue.html">
+                <div class="quick-action-icon" style="background:#F0FDFA;color:#0D9488;"><i data-lucide="list-ordered"></i></div>
+                <span>Manage Queue</span>
+              </a>
+              <a class="quick-action" href="billing.html?action=add">
+                <div class="quick-action-icon" style="background:#F0FDF4;color:#16A34A;"><i data-lucide="receipt"></i></div>
+                <span>Create Invoice</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

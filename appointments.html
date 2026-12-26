@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments | Clinic O'Clock</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body" data-page="appointments.html">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><a href="admin-dashboard.html" class="brand"><img src="assets/images/logo-light.svg" alt="Clinic O'Clock"></a><button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button></div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user"><div class="sidebar-user-avatar" id="sidebarAvatar">U</div><div style="min-width:0;"><p class="sidebar-user-name" id="sidebarUserName">User</p><p class="sidebar-user-role" id="sidebarUserRole">Role</p></div></div>
+        <a class="sidebar-link logout-link" href="#" data-logout><i data-lucide="log-out"></i><span>Logout</span></a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left"><button class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button><div><p class="page-breadcrumb">Clinic O'Clock <span>/</span> Appointments</p><h1 class="page-title" id="pageTitle">Appointments</h1></div></div>
+        <div class="topbar-right"><span class="topbar-date" id="topbarDate"></span><div class="topbar-avatar" id="topbarAvatar">U</div></div>
+      </header>
+      <main class="page-content">
+        <div class="page-header">
+          <div><h2 class="page-header-title" id="aptsPageTitle">Appointment Management</h2><p class="page-header-sub" id="aptsPageSub">Book, track, and manage appointments.</p></div>
+          <div class="page-header-actions">
+            <div class="view-toggle">
+              <button class="view-toggle-btn active" id="aptTableViewBtn"><i data-lucide="table-2"></i>Table</button>
+              <button class="view-toggle-btn" id="aptCalendarViewBtn"><i data-lucide="calendar-days"></i>Calendar</button>
+            </div>
+            <button class="btn btn-primary" id="bookAppointmentBtn"><i data-lucide="calendar-plus"></i>Book Appointment</button>
+          </div>
+        </div>
+
+        <div class="card" id="aptTableCard">
+          <div class="filters-bar">
+            <div class="filters-left">
+              <div class="search-input-wrap"><i data-lucide="search"></i><input class="form-control" id="aptSearch" placeholder="Search patient, doctor, reason..."></div>
+              <input class="form-control filter-select" type="date" id="aptDateFilter">
+              <select class="form-control filter-select" id="aptStatusFilter">
+                <option value="">All Statuses</option>
+                <option>Scheduled</option><option>Confirmed</option><option>Waiting</option>
+                <option>In Consultation</option><option>Completed</option><option>Cancelled</option><option>No Show</option>
+              </select>
+              <select class="form-control filter-select" id="aptDoctorFilter"><option value="">All Doctors</option></select>
+            </div>
+            <div class="filters-right"><span class="text-sm text-muted" id="aptsCount">0 appointments</span></div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="appointmentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card hidden" id="aptCalendarCard">
+          <div class="calendar-wrap">
+            <div class="calendar-header">
+              <h3 class="calendar-month" id="calendarMonthLabel">Month</h3>
+              <div class="calendar-nav">
+                <button class="btn btn-outline btn-sm" id="calPrev"><i data-lucide="chevron-left"></i></button>
+                <button class="btn btn-outline btn-sm" id="calToday">Today</button>
+                <button class="btn btn-outline btn-sm" id="calNext"><i data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="calendar-scroll">
+              <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header"><div><h3 class="modal-title" id="aptModalTitle">Book Appointment</h3><p class="modal-subtitle">Fill in appointment details.</p></div><button class="modal-close" data-close-modal="appointmentModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <div class="modal-body">
+        <form id="appointmentForm" novalidate>
+          <input type="hidden" name="id" id="aptId">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Patient <span class="req">*</span></label><select class="form-control" name="patientId" id="aptPatient" required></select><p class="form-error" data-error-for="patientId"></p></div>
+            <div class="form-group"><label class="form-label">Doctor <span class="req">*</span></label><select class="form-control" name="doctorId" id="aptDoctor" required></select><p class="form-error" data-error-for="doctorId"></p></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Date <span class="req">*</span></label><input class="form-control" type="date" name="date" id="aptDate" required><p class="form-error" data-error-for="date"></p></div>
+            <div class="form-group"><label class="form-label">Time slot <span class="req">*</span></label><select class="form-control" name="time" id="aptTime" required></select><p class="form-error" data-error-for="time"></p></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Appointment type</label><select class="form-control" name="type" id="aptType"><option>Consultation</option><option>Follow-up</option><option>Checkup</option><option>Emergency</option></select></div>
+            <div class="form-group"><label class="form-label">Status</label><select class="form-control" name="status" id="aptStatus"><option>Scheduled</option><option>Confirmed</option><option>Waiting</option><option>In Consultation</option><option>Completed</option><option>Cancelled</option><option>No Show</option></select></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;"><label class="form-label">Reason for visit <span class="req">*</span></label><textarea class="form-control" name="reason" id="aptReason" placeholder="Describe symptoms or reason..." required></textarea><p class="form-error" data-error-for="reason"></p></div>
+        </form>
+      </div>
+      <div class="modal-footer"><button class="btn btn-outline" data-close-modal="appointmentModal">Cancel</button><button class="btn btn-primary" id="saveAppointmentBtn"><i data-lucide="save"></i>Save Appointment</button></div>
+    </div>
+  </div>
+
+  <!-- View Modal -->
+  <div class="modal-overlay" id="aptViewModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header"><div><h3 class="modal-title">Appointment Details</h3><p class="modal-subtitle" id="aptViewSub"></p></div><button class="modal-close" data-close-modal="aptViewModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <div class="modal-body" id="aptViewBody"></div>
+      <div class="modal-footer" id="aptViewFooter"><button class="btn btn-outline" data-close-modal="aptViewModal">Close</button></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/appointments.js"></script>
+</body>
+</html>

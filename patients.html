@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients | Clinic O'Clock</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body" data-page="patients.html">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="admin-dashboard.html" class="brand"><img src="assets/images/logo-light.svg" alt="Clinic O'Clock"></a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <p class="nav-section-label">Main</p>
+        <a class="sidebar-link" data-page="admin-dashboard.html" href="admin-dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a class="sidebar-link" data-page="patients.html" href="patients.html"><i data-lucide="users"></i><span>Patients</span></a>
+        <a class="sidebar-link" data-page="doctors.html" href="doctors.html"><i data-lucide="stethoscope"></i><span>Doctors</span></a>
+        <a class="sidebar-link" data-page="appointments.html" href="appointments.html"><i data-lucide="calendar-check"></i><span>Appointments</span></a>
+        <a class="sidebar-link" data-page="queue.html" href="queue.html"><i data-lucide="list-ordered"></i><span>OPD Queue</span></a>
+        <p class="nav-section-label">Clinical</p>
+        <a class="sidebar-link" data-page="prescriptions.html" href="prescriptions.html"><i data-lucide="file-prescription"></i><span>Prescriptions</span></a>
+        <a class="sidebar-link" data-page="billing.html" href="billing.html"><i data-lucide="receipt"></i><span>Billing</span></a>
+        <a class="sidebar-link" data-page="reports.html" href="reports.html"><i data-lucide="bar-chart-3"></i><span>Reports</span></a>
+        <p class="nav-section-label">Admin</p>
+        <a class="sidebar-link" data-page="staff.html" href="staff.html"><i data-lucide="user-cog"></i><span>Staff Management</span></a>
+        <a class="sidebar-link" data-page="settings.html" href="settings.html"><i data-lucide="settings"></i><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="sidebarAvatar">U</div>
+          <div style="min-width:0;">
+            <p class="sidebar-user-name" id="sidebarUserName">User</p>
+            <p class="sidebar-user-role" id="sidebarUserRole">Role</p>
+          </div>
+        </div>
+        <a class="sidebar-link logout-link" href="#" data-logout><i data-lucide="log-out"></i><span>Logout</span></a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div>
+            <p class="page-breadcrumb">Clinic O'Clock <span>/</span> <span id="breadcrumbPage">Patients</span></p>
+            <h1 class="page-title" id="pageTitle">Patients</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-date" id="topbarDate"></span>
+          <div class="topbar-avatar" id="topbarAvatar">U</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h2 class="page-header-title" id="patientsPageTitle">Patient Management</h2>
+            <p class="page-header-sub" id="patientsPageSub">Manage patient records, profiles, and medical history.</p>
+          </div>
+          <div class="page-header-actions" id="patientsHeaderActions">
+            <button class="btn btn-primary" id="addPatientBtn"><i data-lucide="user-plus"></i>Add Patient</button>
+          </div>
+        </div>
+
+        <div class="card" id="patientsListCard">
+          <div class="filters-bar">
+            <div class="filters-left">
+              <div class="search-input-wrap">
+                <i data-lucide="search"></i>
+                <input class="form-control" id="patientSearch" type="text" placeholder="Search by name, ID, phone..." aria-label="Search patients">
+              </div>
+              <select class="form-control filter-select" id="patientGenderFilter">
+                <option value="">All Genders</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <select class="form-control filter-select" id="patientBloodFilter">
+                <option value="">All Blood Groups</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              </select>
+            </div>
+            <div class="filters-right">
+              <span class="text-sm text-muted" id="patientsCount">0 patients</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Contact</th>
+                  <th>Gender</th>
+                  <th>Blood Group</th>
+                  <th>Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Patient Form Modal -->
+  <div class="modal-overlay" id="patientModal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="patientModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="patientModalTitle">Add Patient</h3>
+          <p class="modal-subtitle">Enter patient details. Fields marked with * are required.</p>
+        </div>
+        <button class="modal-close" data-close-modal="patientModal" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="patientForm" novalidate>
+          <input type="hidden" name="id" id="patientIdField">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="patientName">Full name <span class="req">*</span></label>
+              <input class="form-control" id="patientName" name="name" required placeholder="Patient full name">
+              <p class="form-error" data-error-for="name"></p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientDob">Date of birth <span class="req">*</span></label>
+              <input class="form-control" id="patientDob" name="dob" type="date" required>
+              <p class="form-error" data-error-for="dob"></p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="patientGender">Gender <span class="req">*</span></label>
+              <select class="form-control" id="patientGender" name="gender" required>
+                <option value="">Select gender</option>
+                <option>Male</option><option>Female</option><option>Other</option>
+              </select>
+              <p class="form-error" data-error-for="gender"></p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientBlood">Blood group</label>
+              <select class="form-control" id="patientBlood" name="bloodGroup">
+                <option value="">Select blood group</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="patientPhone">Phone <span class="req">*</span></label>
+              <input class="form-control" id="patientPhone" name="phone" placeholder="+91 98765 43210" required>
+              <p class="form-error" data-error-for="phone"></p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientEmail">Email</label>
+              <input class="form-control" id="patientEmail" name="email" type="email" placeholder="patient@example.com">
+              <p class="form-error" data-error-for="email"></p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="patientAddress">Address</label>
+            <input class="form-control" id="patientAddress" name="address" placeholder="City, area">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="patientEmergency">Emergency contact</label>
+              <input class="form-control" id="patientEmergency" name="emergencyContact" placeholder="+91 ...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patientAllergies">Allergies</label>
+              <input class="form-control" id="patientAllergies" name="allergies" placeholder="e.g. Penicillin, None">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="patientHistory">Medical history</label>
+            <textarea class="form-control" id="patientHistory" name="medicalHistory" placeholder="Conditions, past surgeries, notes..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close-modal="patientModal">Cancel</button>
+        <button class="btn btn-primary" id="savePatientBtn"><i data-lucide="save"></i>Save Patient</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patient Profile Modal -->
+  <div class="modal-overlay" id="patientProfileModal">
+    <div class="modal modal-xl" role="dialog" aria-modal="true" aria-labelledby="patientProfileTitle">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="patientProfileTitle">Patient Profile</h3>
+          <p class="modal-subtitle" id="patientProfileSub">Patient details and records</p>
+        </div>
+        <button class="modal-close" data-close-modal="patientProfileModal" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="padding-top:0;">
+        <div class="tabs" id="patientProfileTabs" style="padding:0; margin:0 -28px 20px; padding-left:28px; padding-right:28px;">
+          <button class="tab-btn active" data-tab="personal">Personal Info</button>
+          <button class="tab-btn" data-tab="medical">Medical History</button>
+          <button class="tab-btn" data-tab="appointments">Appointments</button>
+          <button class="tab-btn" data-tab="prescriptions">Prescriptions</button>
+          <button class="tab-btn" data-tab="billing">Billing</button>
+        </div>
+        <div class="tab-panel active" id="tab-personal"></div>
+        <div class="tab-panel" id="tab-medical"></div>
+        <div class="tab-panel" id="tab-appointments"></div>
+        <div class="tab-panel" id="tab-prescriptions"></div>
+        <div class="tab-panel" id="tab-billing"></div>
+      </div>
+      <div class="modal-footer" id="patientProfileFooter">
+        <button class="btn btn-outline" data-close-modal="patientProfileModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/patients.js"></script>
+</body>
+</html>

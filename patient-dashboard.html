@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Portal | Clinic O'Clock</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="app-body" data-page="patient-dashboard.html">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="patient-dashboard.html" class="brand"><img src="assets/images/logo-light.svg" alt="Clinic O'Clock"></a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Patient Portal</p>
+        <a class="sidebar-link" data-page="patient-dashboard.html" href="patient-dashboard.html"><i data-lucide="layout-dashboard"></i><span>My Dashboard</span></a>
+        <a class="sidebar-link" data-page="settings.html" href="settings.html#profile"><i data-lucide="user"></i><span>My Profile</span></a>
+        <a class="sidebar-link" data-page="appointments.html" href="appointments.html?action=book"><i data-lucide="calendar-plus"></i><span>Book Appointment</span></a>
+        <a class="sidebar-link" data-page="appointments.html" href="appointments.html"><i data-lucide="calendar-check"></i><span>My Appointments</span></a>
+        <a class="sidebar-link" data-page="patients.html" href="patients.html#history"><i data-lucide="heart-pulse"></i><span>Medical History</span></a>
+        <a class="sidebar-link" data-page="prescriptions.html" href="prescriptions.html"><i data-lucide="file-prescription"></i><span>My Prescriptions</span></a>
+        <a class="sidebar-link" data-page="billing.html" href="billing.html"><i data-lucide="receipt"></i><span>My Bills</span></a>
+        <p class="nav-section-label">Account</p>
+        <a class="sidebar-link" data-page="settings.html" href="settings.html"><i data-lucide="settings"></i><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="sidebarAvatar">AS</div>
+          <div style="min-width:0;">
+            <p class="sidebar-user-name" id="sidebarUserName">Aarav Sharma</p>
+            <p class="sidebar-user-role" id="sidebarUserRole">Patient</p>
+          </div>
+        </div>
+        <a class="sidebar-link logout-link" href="#" data-logout><i data-lucide="log-out"></i><span>Logout</span></a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div>
+            <p class="page-breadcrumb">Clinic O'Clock <span>/</span> Patient Portal</p>
+            <h1 class="page-title" id="pageTitle">My Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-date" id="topbarDate"></span>
+          <div class="topbar-avatar" id="topbarAvatar">AS</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="welcome-banner">
+          <div>
+            <h2>Welcome back, <span id="patientWelcomeName">Aarav</span> 👋</h2>
+            <p>Manage your appointments, prescriptions, and health records in one place. Your health, on time.</p>
+            <div class="welcome-meta">
+              <span class="welcome-pill"><i data-lucide="id-card"></i>Patient ID: <span id="patientIdPill">P-1001</span></span>
+              <span class="welcome-pill"><i data-lucide="shield-check"></i>Secure patient portal</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="appointments.html?action=book" style="background:#fff;color:#1D4ED8;box-shadow:none;"><i data-lucide="calendar-plus"></i>Book Appointment</a>
+        </div>
+
+        <div class="stats-grid cols-3">
+          <div class="stat-card tint-blue">
+            <div><p class="stat-label">Upcoming Appointments</p><p class="stat-value" id="patientStatUpcoming">0</p><p class="stat-meta">Scheduled visits</p></div>
+            <div class="stat-icon blue"><i data-lucide="calendar-check"></i></div>
+          </div>
+          <div class="stat-card tint-teal">
+            <div><p class="stat-label">Prescriptions</p><p class="stat-value" id="patientStatPrescriptions">0</p><p class="stat-meta">Available records</p></div>
+            <div class="stat-icon teal"><i data-lucide="file-prescription"></i></div>
+          </div>
+          <div class="stat-card tint-amber">
+            <div><p class="stat-label">Pending Payments</p><p class="stat-value" id="patientStatBills">₹0</p><p class="stat-meta">Outstanding amount</p></div>
+            <div class="stat-icon amber"><i data-lucide="indian-rupee"></i></div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Upcoming Appointment</h3>
+                <p class="card-subtitle">Your next scheduled visit</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="appointments.html">View all</a>
+            </div>
+            <div class="card-body" id="patientNextAppointment">
+              <!-- JS -->
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Latest Prescription</h3>
+                <p class="card-subtitle">Most recent prescription from your doctor</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="prescriptions.html">All prescriptions</a>
+            </div>
+            <div class="card-body" id="patientLatestRx">
+              <!-- JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recent Appointments</h3>
+                <p class="card-subtitle">Your recent visits and bookings</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="simple-list" id="patientRecentAppointments"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Pending Payments</h3>
+                <p class="card-subtitle">Invoices that need your attention</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="billing.html">View bills</a>
+            </div>
+            <div class="card-body">
+              <div class="simple-list" id="patientPendingBills"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
